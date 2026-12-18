@@ -1,0 +1,153 @@
+/* The Oberoi Group — shared behaviour */
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Entrance: one quiet fade once the first screen is ready */
+  const start = () => requestAnimationFrame(() => document.body.classList.add('ready'));
+  const heroImg = $('.enter-img img');
+  if (heroImg && !heroImg.complete) {
+    heroImg.addEventListener('load', start, { once: true });
+    heroImg.addEventListener('error', start, { once: true });
+    setTimeout(start, 1200);
+  } else start();
+
+  /* Header shadow on scroll */
+  const hdr = $('.hdr');
+  const onScroll = () => hdr && hdr.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Reveal on scroll */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .08 }) : null;
+  $$('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* Overlays: menu + search */
+  let lastFocus = null;
+  const openOv = (id) => {
+    const ov = document.getElementById(id); if (!ov) return;
+    lastFocus = document.activeElement;
+    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => (ov.querySelector('input') || ov.querySelector('.close')).focus(), 60);
+  };
+  const closeOv = () => {
+    $$('.overlay.open').forEach(o => { o.classList.remove('open'); o.setAttribute('aria-hidden', 'true'); });
+    document.documentElement.style.overflow = '';
+    lastFocus && lastFocus.focus();
+  };
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => openOv(b.dataset.open)));
+  $$('.overlay .close').forEach(b => b.addEventListener('click', closeOv));
+  $$('.overlay a').forEach(a => a.addEventListener('click', () => closeOv()));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeOv(); });
+
+  /* Search across the site's pages and sections */
+  const index = [
+    ['A culture built on excellence', 'Home', 'index.html'],
+    ['Our story', 'Home', 'index.html#our-story'],
+    ['Hotel brands — Oberoi Hotels & Resorts, Trident Hotels, Maidens Hotel', 'Home', 'index.html#hotel-brands'],
+    ['Group companies — EIH Limited, EIH Associated Hotels, EIH Aviation, Oberoi Flight Services', 'Home', 'index.html#group-companies'],
+    ['Our initiatives — Saksham, Elements by Oberoi', 'Home', 'index.html#initiatives'],
+    ['Careers', 'Home', 'index.html#careers'],
+    ['Awards & recognition', 'Home', 'index.html#awards'],
+    ['News & media — press room', 'Home', 'index.html#news'],
+    ['Our history — High in the hills', 'Legacy & Culture', 'our-history.html'],
+    ['Timeline 1922 to 2022 — Shimla, Calcutta, New Delhi, Udaipur', 'Our history', 'our-history.html#timeline'],
+    ['Leadership — Three generations, one standard', 'Our history', 'our-history.html#leadership'],
+    ['Mission, Vision & Dharma — What we stand for', 'Legacy & Culture', 'mission-vision-dharma.html'],
+    ['Mission — Where every day begins', 'Mission, Vision & Dharma', 'mission-vision-dharma.html#mission'],
+    ['Vision — What we are building towards', 'Mission, Vision & Dharma', 'mission-vision-dharma.html#vision'],
+    ['Dharma — What guides every action', 'Mission, Vision & Dharma', 'mission-vision-dharma.html#dharma'],
+    ['People philosophy — It begins with how we treat our own', 'Legacy & Culture', 'people-philosophy.html'],
+    ['The ten principles — a career, not just a job', 'People philosophy', 'people-philosophy.html#principles'],
+    ['Our commitment — training, environment, community', 'People philosophy', 'people-philosophy.html#commitment'],
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sIn = $('#q'), sOut = $('#results');
+  const runSearch = () => {
+    const q = sIn.value.trim().toLowerCase();
+    const hits = q ? index.filter(r => (r[0] + ' ' + r[1]).toLowerCase().includes(q)) : index.slice(0, 6);
+    sOut.innerHTML = hits.length
+      ? hits.map(r => `<li><a href="${r[2]}">${esc(r[0])}<span>${esc(r[1])}</span></a></li>`).join('')
+      : '<li class="pending" style="padding:16px 0">No matches. Try “history”, “dharma” or “careers”.</li>';
+    $$('a', sOut).forEach(a => a.addEventListener('click', closeOv));
+  };
+  if (sIn) { sIn.addEventListener('input', runSearch); runSearch(); }
+
+  /* Hover/focus lists that swap a picture (hotel brands, group companies) */
+  $$('[data-swap]').forEach(list => {
+    const img = document.getElementById(list.dataset.swap);
+    const items = $$('[data-img]', list);
+    const pick = it => {
+      if (it.classList.contains('on')) return;
+      items.forEach(i => { i.classList.toggle('on', i === it); i.setAttribute('aria-expanded', i === it); });
+      if (img) {
+        img.style.opacity = 0;
+        setTimeout(() => { img.src = it.dataset.img; img.alt = it.dataset.alt || ''; img.style.opacity = 1; }, 180);
+      }
+    };
+    items.forEach(it => {
+      it.addEventListener('mouseenter', () => pick(it));
+      it.addEventListener('focus', () => pick(it));
+      it.addEventListener('click', () => pick(it));
+    });
+  });
+
+  /* Accordions */
+  $$('[data-acc]').forEach(acc => {
+    const single = acc.dataset.acc === 'single';
+    $$('.acc-btn', acc).forEach(b => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      if (single) $$('.acc-btn', acc).forEach(o => { o.setAttribute('aria-expanded', 'false'); document.getElementById(o.getAttribute('aria-controls')).hidden = true; });
+      b.setAttribute('aria-expanded', String(!open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+      const ph = acc.dataset.photo && document.getElementById(acc.dataset.photo);
+      if (ph && b.dataset.img && !open) ph.src = b.dataset.img;
+    }));
+  });
+
+  /* Tabs (timeline, principles, leadership) */
+  $$('[role=tablist]').forEach(list => {
+    const tabs = $$('[role=tab]', list);
+    const show = t => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(x.getAttribute('aria-controls'));
+        if (p) { p.hidden = !on; if (on) { p.classList.remove('in'); requestAnimationFrame(() => p.classList.add('in')); } }
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (k) { e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n); }
+      });
+    });
+  });
+
+  /* Sideways carousels */
+  $$('[data-car]').forEach(car => {
+    const track = $('.track', car);
+    const step = d => {
+      const card = track.firstElementChild; if (!card) return;
+      track.scrollBy({ left: d * (card.getBoundingClientRect().width + 24), behavior: 'smooth' });
+    };
+    $$('[data-dir]', car).forEach(b => b.addEventListener('click', () => step(+b.dataset.dir)));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  });
+
+  /* Count-up for the key figures (subtle, once) */
+  $$('[data-count]').forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !io) return;
+    const o = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now(), dur = 1100, from = end > 1000 ? end - 40 : 0;
+      const tick = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(from + (end - from) * (1 - (1 - p) ** 3)); el.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, { threshold: .6 });
+    o.observe(el);
+  });
+}
