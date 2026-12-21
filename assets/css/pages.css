@@ -340,3 +340,6 @@
 .prin>div:last-child{border-bottom:1px solid var(--faint);padding-bottom:clamp(18px,1.6vw,28px)}
 /* Draft tag sits on its own line after the text */
 .draft{display:inline-block;margin:8px 0 0}
+/* Rev 10b: Ten Principles gets the same 60px as every other section */
+#principles{padding-block:60px}
+@media(max-width:700px){#principles{padding-block:44px}}
