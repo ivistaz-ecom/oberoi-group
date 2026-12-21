@@ -260,3 +260,6 @@
 .vrows .acc-btn{padding:0;min-height:0;line-height:1.4;align-items:baseline}
 .vrows .vcols{padding:0;align-items:baseline}
 @media(max-width:860px){.vrows .vcols{padding-top:14px}}
+/* Rev 6: soft glows sit behind the text */
+.dharma::before,.dharma::after,.commit-band::before{z-index:0}
+.dharma>.wrap,.commit-band>.wrap{position:relative;z-index:1}
