@@ -236,3 +236,22 @@
 .gens .frame{max-width:440px;aspect-ratio:546/663}
 .gens blockquote{font-size:clamp(18px,1.5vw,26px)}
 @media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens .frame{max-width:380px}}
+
+/* ——— Rev 5: Vision rows with columns, larger Dharma ——— */
+.vrow{display:grid;grid-template-columns:minmax(200px,.6fr) minmax(0,2.4fr);gap:0 clamp(20px,3vw,60px);align-items:start}
+.vrows .acc-btn{padding:clamp(16px,1.4vw,24px) 0;font-size:clamp(16px,1.15vw,20px)}
+.vrows .acc-btn::after{content:none}
+.vrows .acc-btn[aria-expanded=true]::after{content:none}
+.vcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px clamp(20px,2vw,40px);max-width:none;padding:clamp(16px,1.4vw,24px) 0 clamp(20px,1.8vw,30px);font-size:15px;line-height:1.55;color:var(--ink)}
+.vcols p{margin:0}
+.draft{display:inline-block;margin:0 0 6px;padding:2px 8px;border:1px dashed var(--plum);border-radius:999px;font-size:11px;letter-spacing:.06em;color:var(--plum)}
+@media(max-width:860px){.vrow{grid-template-columns:1fr}.vcols{padding-top:0}.vrows .acc-btn::after{content:"+";font-size:20px}.vrows .acc-btn[aria-expanded=true]::after{content:"–"}}
+
+.dh-rows{max-width:1420px}
+.dh-rows>div{grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr);gap:clamp(20px,3vw,60px);padding:clamp(24px,2.4vw,44px) 0;align-items:center}
+.dh-rows h4{font:400 clamp(19px,1.46vw,28px)/1.3 "Poppins",sans-serif;letter-spacing:.09em;color:var(--plum)}
+.dh-rows p{font:300 clamp(19px,1.55vw,30px)/1.35 "Manrope",system-ui,sans-serif;color:var(--ink)}
+@media(max-width:860px){.dh-rows>div{grid-template-columns:1fr;gap:8px}}
+.vrows .vcols{max-width:none;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.draft{display:table}
+.dh-rows p{max-width:46ch}
