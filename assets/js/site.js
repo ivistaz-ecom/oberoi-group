@@ -151,3 +151,44 @@
     o.observe(el);
   });
 }
+
+/* Rev 2: founders crossfade + split-menu sections */
+{
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  $$('[data-duo]').forEach(duo => {
+    const figs = $$('figure', duo), dots = $$('.duo-dots button', duo);
+    let i = 0, timer = null;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = n => {
+      i = (n + figs.length) % figs.length;
+      figs.forEach((f, k) => { f.classList.toggle('on', k === i); f.setAttribute('aria-hidden', k !== i); });
+      dots.forEach((d, k) => d.setAttribute('aria-pressed', k === i));
+    };
+    const play = () => { if (!still) { clearInterval(timer); timer = setInterval(() => show(i + 1), 5000); } };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
+    duo.addEventListener('mouseenter', () => clearInterval(timer));
+    duo.addEventListener('mouseleave', play);
+    duo.addEventListener('focusin', () => clearInterval(timer));
+    play();
+  });
+
+  const items = $$('.mlist li');
+  const openItem = li => {
+    items.forEach(x => {
+      const on = x === li, b = x.querySelector('button.mi'), sub = x.querySelector('.sub');
+      x.classList.toggle('open', on && !!sub);
+      if (b) b.setAttribute('aria-expanded', on && !!sub);
+      if (sub) { sub.classList.remove('show'); if (on) requestAnimationFrame(() => requestAnimationFrame(() => sub.classList.add('show'))); }
+    });
+  };
+  const wide = () => matchMedia('(min-width: 901px)').matches;
+  items.forEach(li => {
+    const b = li.querySelector('button.mi');
+    li.addEventListener('mouseenter', () => { if (wide()) openItem(li); });
+    if (b) b.addEventListener('click', () => openItem(li.classList.contains('open') && !wide() ? null : li));
+  });
+  const nav = document.querySelector('.mlist');
+  if (nav) nav.addEventListener('mouseleave', () => { if (wide()) openItem(null); });
+  document.querySelectorAll('[data-open="menu"]').forEach(b => b.addEventListener('click', () => openItem(null)));
+}

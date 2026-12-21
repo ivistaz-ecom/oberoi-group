@@ -181,3 +181,26 @@
 .cm-acc .acc-btn:hover{color:var(--plum)}
 .cm-acc .panel{padding:0 0 22px;font-size:14px;color:var(--ink-2);max-width:56ch}
 @media(max-width:900px){.pp,.cm{grid-template-columns:1fr}.pp-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:0 18px}.pp-tabs [role=tab]{width:auto;font-size:16px}.pp-tabs [role=tab][aria-selected=true]{font-size:22px;border-color:var(--plum)}.cm .frame{max-width:420px}}
+
+/* ——— Rev 2: Home ——— */
+.stats{grid-template-columns:repeat(3,auto);column-gap:0}
+.stats div{padding-right:clamp(40px,5vw,110px)}
+.duo{position:relative;display:grid}
+.duo figure{grid-area:1/1;margin:0;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
+.duo figure.on{opacity:1;pointer-events:auto}
+.duo .frame{aspect-ratio:812/1056}
+.duo .frame img{object-position:center top}
+.duo-dots{position:absolute;right:0;bottom:6px;display:flex;gap:6px}
+.duo-dots button{width:28px;height:24px;position:relative}
+.duo-dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--faint);transition:background .3s}
+.duo-dots button[aria-pressed=true]::after{background:var(--plum);height:2px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,auto)}.stats div{padding-right:22px}.stats div:nth-child(3){padding-left:clamp(12px,1.6vw,28px);border-left:1px solid var(--ink)}.duo{max-width:440px}}
+.card .btn{margin-top:18px}
+.awards-row{display:grid;grid-template-columns:minmax(140px,.55fr) minmax(0,2.4fr);gap:clamp(20px,3vw,60px);align-items:center}
+.brand-logo{width:100%;max-width:220px}
+.awards-row .award{flex:0 0 calc((100% - 24px)/2);padding-block:18px}
+.awards-row .award b{font-size:15px;max-width:34ch}
+@media(max-width:700px){.awards-row{grid-template-columns:1fr}.brand-logo{max-width:160px}.awards-row .award{flex-basis:85%}}
+.story-card h4{margin-bottom:0}
+.co-list .nm{font-size:clamp(20px,1.6vw,30px)}
+@media(max-width:600px){.duo-dots{position:static;justify-content:flex-end;margin-top:6px}}
