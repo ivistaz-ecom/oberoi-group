@@ -324,3 +324,19 @@
 /* Rev 9b: pinned block sized to its tallest content, short scroll per tab */
 @media(min-width:901px){.pp-sticky{padding:60px 0 36px}}
 .prin>div:last-child{border-bottom:0;padding-bottom:0}
+
+/* ——— Rev 10 ——— */
+/* The details: + / – again */
+.details .acc-btn::before{content:"+";display:inline-block;width:14px}
+.details .acc-btn[aria-expanded=true]::before{content:"–"}
+/* Ten Principles: plain click tabs, height follows the open tab, arrow on the active tab */
+.pp-scroll,.pp-scroll[style]{height:auto!important;padding-block:0}
+@media(min-width:901px){.pp-sticky{position:static;height:auto;display:block;padding:0}}
+.pp-panels{display:block}
+.pp-panels>[role=tabpanel][hidden]{display:none!important}
+.pp-tabs [role=tab]{position:relative;padding-right:34px}
+.pp-tabs [role=tab]::after{content:"→";position:absolute;right:4px;top:50%;transform:translate(-6px,-50%);opacity:0;color:var(--plum);font-family:"Poppins",sans-serif;transition:opacity .3s,transform .3s}
+.pp-tabs [role=tab][aria-selected=true]::after{opacity:1;transform:translate(0,-50%)}
+.prin>div:last-child{border-bottom:1px solid var(--faint);padding-bottom:clamp(18px,1.6vw,28px)}
+/* Draft tag sits on its own line after the text */
+.draft{display:inline-block;margin:8px 0 0}

@@ -169,3 +169,5 @@ section{padding-block:60px}
 @media(max-width:700px){section{padding-block:44px}}
 .eyebrow{gap:0}
 .eyebrow::before{content:none}
+/* Rev 10: section taglines 3px larger */
+.eyebrow{font-size:15px}

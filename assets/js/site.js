@@ -138,18 +138,6 @@
     track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
   });
 
-  /* Count-up for the key figures (subtle, once) */
-  $$('[data-count]').forEach(el => {
-    const end = +el.dataset.count, suf = el.dataset.suffix || '';
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !io) return;
-    const o = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return; o.disconnect();
-      const t0 = performance.now(), dur = 1100, from = end > 1000 ? end - 40 : 0;
-      const tick = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(from + (end - from) * (1 - (1 - p) ** 3)); el.textContent = v + suf; if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }, { threshold: .6 });
-    o.observe(el);
-  });
 }
 
 /* Rev 2: founders crossfade + split-menu sections */
