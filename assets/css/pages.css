@@ -255,3 +255,8 @@
 .vrows .vcols{max-width:none;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 .draft{display:table}
 .dh-rows p{max-width:46ch}
+/* Rev 5b: Vision rows — label and text share the first line, equal top/bottom spacing */
+.vrow{align-items:baseline;padding:clamp(22px,2vw,34px) 0}
+.vrows .acc-btn{padding:0;min-height:0;line-height:1.4;align-items:baseline}
+.vrows .vcols{padding:0;align-items:baseline}
+@media(max-width:860px){.vrows .vcols{padding-top:14px}}
