@@ -164,3 +164,8 @@ section{padding-block:clamp(64px,7vw,130px)}
 .btn:hover{border-color:var(--plum)}
 .btn.light{border-color:#fff}.btn.light:hover{border-color:#fff}
 h1,h2,h3,.bigword,.story-card h3,.card h3,.gens h3,.prin h3,.quote-band p,.cm .statement{font-family:"Manrope",system-ui,sans-serif;font-weight:200}
+/* Rev 8: tighter section rhythm, no dash before section names */
+section{padding-block:60px}
+@media(max-width:700px){section{padding-block:44px}}
+.eyebrow{gap:0}
+.eyebrow::before{content:none}

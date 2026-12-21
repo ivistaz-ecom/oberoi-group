@@ -279,3 +279,30 @@
 .pp-panels [role=tabpanel]{transition:opacity .55s var(--ease)}
 .pp-tabs [role=tab]{max-width:340px}
 .pp-progress{max-width:340px}
+
+/* ——— Rev 8 ——— */
+.details .acc-btn::before,.details .acc-btn[aria-expanded=true]::before{content:none}
+.pp-scroll{padding-block:60px}
+@media(min-width:901px){.pp-scroll{padding-block:0}}
+/* Vision: big word sits in the left column beside the photo */
+.vision-top{align-items:stretch}
+.vt-left{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.vt-left .bigword{margin:0}
+.vision-top h3{margin-bottom:18px}
+/* Vision rows: always open */
+.vlabel{font:400 clamp(16px,1.15vw,20px)/1.4 "Poppins",sans-serif;color:var(--plum);letter-spacing:0;margin:0}
+.vrows .vcols{display:grid}
+/* Leadership: quote-led, portrait on the right */
+.slides{max-width:1320px}
+.gens .who{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,6vw,120px);align-items:center}
+.wtext{text-align:center;max-width:720px;margin-inline:auto}
+.gens blockquote{position:relative;margin:0;padding:0 clamp(44px,5vw,90px);max-width:none;font:italic 300 clamp(24px,2.5vw,46px)/1.3 "Poppins",sans-serif;color:var(--ink)}
+.gens blockquote::before{content:none}
+.qm{position:absolute;font:700 clamp(64px,6.5vw,120px)/1 Georgia,"Times New Roman",serif;color:#d4b96a;font-style:normal}
+.qo{left:0;top:-.08em}
+.qc{right:0;bottom:-.55em}
+.wname{margin:clamp(28px,3vw,52px) 0 6px;font:300 clamp(16px,1.15vw,20px)/1.4 "Manrope",sans-serif;color:var(--plum)}
+.gens .role{margin-bottom:22px}
+.gens .bio{max-width:44ch;margin-inline:auto;font-weight:300}
+.gens .frame{max-width:420px;justify-self:end;width:100%}
+@media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens .frame{order:-1;justify-self:center;max-width:320px}.gens blockquote{padding:0 40px}}
