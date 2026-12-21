@@ -204,3 +204,5 @@
 .story-card h4{margin-bottom:0}
 .co-list .nm{font-size:clamp(20px,1.6vw,30px)}
 @media(max-width:600px){.duo-dots{position:static;justify-content:flex-end;margin-top:6px}}
+.duo-dots{display:none}
+.brand-logo{height:auto}
