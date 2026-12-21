@@ -205,7 +205,7 @@
     const sticky = wrap.querySelector('.pp-sticky');
     const stickTop = () => parseFloat(getComputedStyle(sticky).top) || 0;
     /* Scroll length: the pinned block's own height plus a short stretch per tab */
-    const size = () => { wrap.style.height = wide.matches ? (sticky.offsetHeight + tabs.length * innerHeight * 0.45) + 'px' : ''; };
+    const size = () => { wrap.style.height = wide.matches ? (sticky.offsetHeight + (tabs.length - 1) * 170 + 40) + 'px' : ''; };
     const range = () => Math.max(1, wrap.offsetHeight - sticky.offsetHeight);
     const top = () => wrap.getBoundingClientRect().top + scrollY - stickTop();
     let ticking = false, driving = false;

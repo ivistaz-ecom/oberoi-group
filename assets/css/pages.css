@@ -321,3 +321,6 @@
 .pp-panels{display:grid}
 .pp-panels>[role=tabpanel]{grid-area:1/1}
 .pp-panels>[role=tabpanel][hidden]{display:block!important;visibility:hidden;opacity:0}
+/* Rev 9b: pinned block sized to its tallest content, short scroll per tab */
+@media(min-width:901px){.pp-sticky{padding:60px 0 36px}}
+.prin>div:last-child{border-bottom:0;padding-bottom:0}
