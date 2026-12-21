@@ -343,3 +343,6 @@
 /* Rev 10b: Ten Principles gets the same 60px as every other section */
 #principles{padding-block:60px}
 @media(max-width:700px){#principles{padding-block:44px}}
+/* Rev 10c: Our Commitment — statement and accordions start at the top, level with the photo */
+.cm{align-items:start}
+.cm .statement{margin-top:0}
