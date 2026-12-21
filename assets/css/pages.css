@@ -306,3 +306,18 @@
 .gens .bio{max-width:44ch;margin-inline:auto;font-weight:300}
 .gens .frame{max-width:420px;justify-self:end;width:100%}
 @media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens .frame{order:-1;justify-self:center;max-width:320px}.gens blockquote{padding:0 40px}}
+
+/* ——— Rev 9: People Philosophy tabs ——— */
+.pp-progress{display:none!important}
+.pp-tabs [role=tab],.pp-tabs [role=tab][aria-selected=true]{font:400 clamp(18px,1.4vw,24px)/1.25 "Manrope",sans-serif;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink-2);transition:color .3s}
+.pp-tabs [role=tab][aria-selected=true]{color:var(--plum);border-color:var(--plum)}
+.pp-tabs [role=tab]:hover{color:var(--plum)}
+@media(min-width:901px){
+  .pp-scroll{height:auto}
+  .pp-sticky{height:auto;display:block;padding-block:60px;background:var(--bg)}
+  .pp-panels{min-height:0}
+}
+/* All four panels share one cell, so the block keeps one height while tabs change */
+.pp-panels{display:grid}
+.pp-panels>[role=tabpanel]{grid-area:1/1}
+.pp-panels>[role=tabpanel][hidden]{display:block!important;visibility:hidden;opacity:0}

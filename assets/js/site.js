@@ -202,8 +202,12 @@
     wrap.style.setProperty('--steps', tabs.length);
     const wide = matchMedia('(min-width: 901px)');
     let cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
-    const range = () => wrap.offsetHeight - (innerHeight - parseFloat(getComputedStyle(wrap.querySelector('.pp-sticky')).top || 0));
-    const top = () => wrap.getBoundingClientRect().top + scrollY;
+    const sticky = wrap.querySelector('.pp-sticky');
+    const stickTop = () => parseFloat(getComputedStyle(sticky).top) || 0;
+    /* Scroll length: the pinned block's own height plus a short stretch per tab */
+    const size = () => { wrap.style.height = wide.matches ? (sticky.offsetHeight + tabs.length * innerHeight * 0.45) + 'px' : ''; };
+    const range = () => Math.max(1, wrap.offsetHeight - sticky.offsetHeight);
+    const top = () => wrap.getBoundingClientRect().top + scrollY - stickTop();
     let ticking = false, driving = false;
     const onScroll = () => {
       ticking = false;
@@ -215,7 +219,8 @@
       if (i !== cur) { cur = i; driving = true; tabs[i].click(); driving = false; }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-    addEventListener('resize', onScroll);
+    addEventListener('resize', () => { size(); onScroll(); });
+    size();
     /* A click on a tab (not from scrolling) moves the page to that tab's stretch */
     tabs.forEach((t, i) => t.addEventListener('click', () => {
       if (driving || !wide.matches) { cur = i; return; }
