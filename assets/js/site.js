@@ -113,7 +113,7 @@
     const show = t => {
       tabs.forEach(x => {
         const on = x === t;
-        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; x.classList.toggle('past', tabs.indexOf(x) < tabs.indexOf(t));
         const p = document.getElementById(x.getAttribute('aria-controls'));
         if (p) { p.hidden = !on; if (on) { p.classList.remove('in'); requestAnimationFrame(() => p.classList.add('in')); } }
       });
@@ -157,7 +157,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   $$('[data-duo]').forEach(duo => {
-    const figs = $$('figure', duo), dots = $$('.duo-dots button', duo);
+    const figs = $$(':scope > figure, :scope > .who', duo), dots = $$('.duo-dots button', duo);
     let i = 0, timer = null;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const show = n => {

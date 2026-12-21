@@ -206,3 +206,33 @@
 @media(max-width:600px){.duo-dots{position:static;justify-content:flex-end;margin-top:6px}}
 .duo-dots{display:none}
 .brand-logo{height:auto}
+
+/* ——— Rev 4 ——— */
+.hero-img video{display:block;width:100%;height:clamp(280px,36vw,690px);object-fit:cover;background:#e9e6e1}
+.js .enter-img video{opacity:0;transform:scale(1.035)}
+.js .ready .enter-img video{opacity:1;transform:none;transition:opacity 1.2s var(--ease) .2s,transform 1.8s var(--ease) .2s}
+.hero-home .split{align-items:center}
+.co-list .nm{font-size:clamp(25px,calc(1.6vw + 5px),35px)}
+.card p{max-width:none}
+/* Timeline dots: filled up to the current chapter, hollow after */
+.tl-nav [role=tab]{padding-left:34px}
+.tl-nav [role=tab]::after{content:"";position:absolute;left:14px;top:calc(12px + .75em);width:6px;height:6px;border-radius:50%;border:1px solid var(--plum);background:transparent;box-sizing:border-box}
+.tl-nav [role=tab][aria-selected=true]::after,.tl-nav [role=tab].past::after{background:var(--plum)}
+.tl-body .panel p{margin-bottom:1.1em}
+/* Leadership slideshow */
+.slides{display:grid;max-width:1180px;margin:clamp(40px,4vw,72px) auto 0}
+.slides>.who{grid-area:1/1;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
+.slides>.who.on{opacity:1;pointer-events:auto}
+.gens .frame{max-width:none}
+.gens .who{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gens h3{font-size:clamp(28px,2.4vw,44px);line-height:1.15}
+.gens .role{letter-spacing:.12em}
+.gens .bio{font-weight:300;max-width:42ch}
+.gens blockquote{max-width:24ch}
+@media(max-width:1000px){.tl-nav [role=tab]{padding-left:28px}.tl-nav [role=tab]::after{left:10px}}
+@media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens h3 br{display:none}}
+.slides{max-width:1040px}
+.gens .who{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,6vw,110px)}
+.gens .frame{max-width:440px;aspect-ratio:546/663}
+.gens blockquote{font-size:clamp(18px,1.5vw,26px)}
+@media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens .frame{max-width:380px}}
