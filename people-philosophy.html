@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>People Philosophy — The Oberoi Group</title>
+<title>People Philosophy | The Oberoi Group</title>
 <meta name="claude:search" content="Corporate website for The Oberoi Group, a hospitality group: home page plus Our History, Mission Vision and Dharma, and People Philosophy pages. Visitors read the group's story, values, hotel brands, companies, initiatives, careers, awards and news. Quiet white and soft grey layout with light sans-serif headings, plum accents and large hotel photography; a luxury hotel group corporate site.">
-<meta name="description" content="We find people with promise, help them learn and give them room to grow.">
+<meta name="description" content="How we look after our people: honest feedback, on-the-job training and hospitality career paths that can take you to a new city.">
 <link rel="preload" href="assets/fonts/manrope-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7">
-<link rel="stylesheet" href="assets/css/pages.css?v=7">
+<link rel="stylesheet" href="assets/css/site.css?v=8">
+<link rel="stylesheet" href="assets/css/pages.css?v=8">
 </head>
 <body class="page-people">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,30 +66,51 @@
 <div class="hero-img enter-img"><img src="assets/img/people-banner.jpg" alt="Oberoi colleagues in uniform" width="1920" height="690" fetchpriority="high"></div>
 
 <section id="principles">
+  <div class="pp-scroll" data-pp-scroll>
+  <div class="pp-sticky">
   <div class="wrap">
     <p class="eyebrow rv">The Ten Principles</p>
     <div class="pp rv">
       <div class="pp-tabs">
         <div role="tablist" aria-label="Career stages" aria-orientation="vertical">
-          <button role="tab" id="s1" aria-controls="sp1" aria-selected="false" tabindex="-1">Before you join</button>
+          <button role="tab" id="s1" aria-controls="sp1" aria-selected="true">Before you join</button>
           <button role="tab" id="s2" aria-controls="sp2" aria-selected="false" tabindex="-1">While you learn</button>
-          <button role="tab" id="s3" aria-controls="sp3" aria-selected="true">As you grow</button>
+          <button role="tab" id="s3" aria-controls="sp3" aria-selected="false" tabindex="-1">As you grow</button>
           <button role="tab" id="s4" aria-controls="sp4" aria-selected="false" tabindex="-1">Along the way</button>
         </div>
+        <div class="pp-progress" aria-hidden="true"><i></i></div>
       </div>
       <div class="pp-panels">
-        <div role="tabpanel" id="sp1" aria-labelledby="s1" hidden><p class="pending">Principles for this stage to follow.</p></div>
-        <div role="tabpanel" id="sp2" aria-labelledby="s2" hidden><p class="pending">Principles for this stage to follow.</p></div>
-        <div role="tabpanel" id="sp3" aria-labelledby="s3" class="in">
+        <div role="tabpanel" id="sp1" aria-labelledby="s1" class="in">
+          <div class="prin">
+            <div><h3>We choose people for who they could become</h3><b>We look for curiosity, commitment and a desire to grow, at every level.</b><small>Then we give each person room to build on their strengths.</small></div>
+            <div><h3>You will understand the part that is yours to play</h3><b>Small teams and short reporting lines.</b><small>You will know who you answer to and what you own. You will see how your work shapes a guest’s stay.</small></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="sp2" aria-labelledby="s2" hidden>
+          <div class="prin">
+            <div><h3>Honest feedback, early and often</h3><b>You always know where you stand and where you can go.</b><small>Regular, open conversations about what is going well and what to work on next.</small></div>
+            <div><h3>Most of your learning happens at work</h3><b>Beside a senior colleague, through a busy breakfast or a late check-in.</b><small>Our programmes build on that, through training and recognition.</small></div>
+          </div>
+        </div>
+        <div role="tabpanel" id="sp3" aria-labelledby="s3" hidden>
           <div class="prin">
             <div><h3>A career, not just a job</h3><b>Many colleagues who began as operations assistants now lead teams.</b><small>We match what our hotels need with what you are good at and hope to do next.</small></div>
             <div><h3>Each move adds to what you know</h3><b>Time in different teams prepares people for the next step.</b><small>Your path might run from the front office to food and beverage, and then to leading a team.</small></div>
             <div><h3>When you’re ready, the next hotel is waiting</h3><b>Moves come when a hotel needs you and your experience fits.</b><small>Your first morning in a new hotel, with guests from everywhere, is where the learning begins.</small></div>
           </div>
         </div>
-        <div role="tabpanel" id="sp4" aria-labelledby="s4" hidden><p class="pending">Principles for this stage to follow.</p></div>
+        <div role="tabpanel" id="sp4" aria-labelledby="s4" hidden>
+          <div class="prin">
+            <div><h3>Good work is noticed</h3><b>We recognise good work and reward results.</b><small>Rewards follow how you perform and how the company does.</small></div>
+            <div><h3>People here look out for one another</h3><b>You will always have a colleague to turn to.</b><small>On a busy day, everyone lends a hand, no matter their title.</small></div>
+            <div><h3>A long career, built together</h3><b>Room to keep growing, so each year here opens something new.</b><small>The people who lead our hotels make nurturing talent part of their work.</small></div>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+  </div>
   </div>
 </section>
 
@@ -106,11 +127,11 @@
           </div>
           <div>
             <button class="acc-btn" aria-expanded="false" aria-controls="c2">Your work helps protect the environment</button>
-            <div class="panel" id="c2" hidden><span class="pending">Copy to follow.</span></div>
+            <div class="panel" id="c2" hidden>Environmental sustainability in hospitality guides our choice of technology and equipment and how we work every day.</div>
           </div>
           <div>
             <button class="acc-btn" aria-expanded="false" aria-controls="c3">Make a difference beyond the hotel</button>
-            <div class="panel" id="c3" hidden><span class="pending">Copy to follow.</span></div>
+            <div class="panel" id="c3" hidden>Be part of philanthropy that conserves natural resources and cultural heritage. Saksham opens pathways to education and livelihoods. Elements by Oberoi cares for the earth, water and air.</div>
           </div>
         </div>
       </div>
@@ -135,6 +156,6 @@
   </div>
   <div class="copy">© 2026 The Oberoi Group. All rights reserved.</div>
 </footer>
-<script src="assets/js/site.js?v=7" defer></script>
+<script src="assets/js/site.js?v=8" defer></script>
 </body>
 </html>

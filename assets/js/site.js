@@ -192,3 +192,37 @@
   if (nav) nav.addEventListener('mouseleave', () => { if (wide()) openItem(null); });
   document.querySelectorAll('[data-open="menu"]').forEach(b => b.addEventListener('click', () => openItem(null)));
 }
+
+/* Rev 7: Ten Principles — scrolling steps through the tabs (desktop) */
+{
+  const wrap = document.querySelector('[data-pp-scroll]');
+  if (wrap) {
+    const tabs = [...wrap.querySelectorAll('[role=tab]')];
+    const bar = wrap.querySelector('.pp-progress i');
+    wrap.style.setProperty('--steps', tabs.length);
+    const wide = matchMedia('(min-width: 901px)');
+    let cur = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    const range = () => wrap.offsetHeight - (innerHeight - parseFloat(getComputedStyle(wrap.querySelector('.pp-sticky')).top || 0));
+    const top = () => wrap.getBoundingClientRect().top + scrollY;
+    let ticking = false, driving = false;
+    const onScroll = () => {
+      ticking = false;
+      if (!wide.matches) return;
+      const r = Math.max(1, range());
+      const p = Math.min(1, Math.max(0, (scrollY - top()) / r));
+      if (bar) bar.style.width = (p * 100) + '%';
+      const i = Math.min(tabs.length - 1, Math.floor(p * tabs.length));
+      if (i !== cur) { cur = i; driving = true; tabs[i].click(); driving = false; }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener('resize', onScroll);
+    /* A click on a tab (not from scrolling) moves the page to that tab's stretch */
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      if (driving || !wide.matches) { cur = i; return; }
+      cur = i;
+      const r = range();
+      scrollTo({ top: top() + (r * (i + 0.5)) / tabs.length, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    onScroll();
+  }
+}

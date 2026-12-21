@@ -263,3 +263,19 @@
 /* Rev 6: soft glows sit behind the text */
 .dharma::before,.dharma::after,.commit-band::before{z-index:0}
 .dharma>.wrap,.commit-band>.wrap{position:relative;z-index:1}
+
+/* ——— Rev 7: Ten Principles — scroll moves through the four tabs ——— */
+#principles{padding-block:0}
+.pp-scroll{position:relative;padding-block:clamp(64px,7vw,130px)}
+.pp-progress{display:none}
+@media(min-width:901px){
+  .pp-scroll{height:calc(var(--steps,4) * 75vh + 100vh);padding-block:0}
+  .pp-sticky{position:sticky;top:clamp(64px,5.6vw,104px);height:calc(100vh - clamp(64px,5.6vw,104px));display:flex;align-items:center;overflow:hidden}
+  .pp-sticky>.wrap{width:min(100% - 2*var(--gut),var(--max))}
+  .pp-panels{min-height:clamp(380px,46vh,560px)}
+  .pp-progress{display:block;max-width:240px;height:1px;background:var(--line);margin-top:28px}
+  .pp-progress i{display:block;height:100%;width:0;background:var(--plum);transition:width .25s linear}
+}
+.pp-panels [role=tabpanel]{transition:opacity .55s var(--ease)}
+.pp-tabs [role=tab]{max-width:340px}
+.pp-progress{max-width:340px}
