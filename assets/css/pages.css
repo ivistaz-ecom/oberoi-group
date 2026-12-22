@@ -346,3 +346,17 @@
 /* Rev 10c: Our Commitment — statement and accordions start at the top, level with the photo */
 .cm{align-items:start}
 .cm .statement{margin-top:0}
+
+/* ——— Rev 11: Vision, as in MVD PDF v2 ——— */
+.split-v{align-items:start;margin-bottom:clamp(28px,3vw,52px)}
+.split-v h2{font-size:clamp(34px,3.3vw,64px)}
+.split-v .lede{max-width:46ch;justify-self:end}
+.vwide{aspect-ratio:1681/570}
+.vcols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3vw,48px)}
+.vcol{padding:0 clamp(18px,2vw,36px);border-left:1px solid #cfcfcf}
+.vcol:first-child{padding-left:0;border-left:0}
+.vcol:last-child{padding-right:0}
+.vcol h4{font:300 clamp(20px,1.5vw,28px)/1.3 "Manrope",sans-serif;letter-spacing:-.01em;color:var(--ink);margin:0 0 clamp(18px,1.6vw,28px);transition:color .3s}
+.vcol:hover h4{color:var(--plum)}
+.vcol p{font-size:15px;line-height:1.55;color:var(--ink);margin:0 0 14px;max-width:46ch}
+@media(max-width:860px){.vcols3{grid-template-columns:1fr;gap:28px}.vcol{padding:0;border:0;border-top:1px solid #cfcfcf;padding-top:20px}.vcol:first-child{border-top:0;padding-top:0}.split-v .lede{justify-self:start}}
