@@ -373,3 +373,8 @@
 .prin b{font-size:clamp(15px,1.1vw,18px);font-weight:400}
 .prin small{font-size:clamp(13px,.9vw,15px);margin-top:8px}
 @media(max-width:900px){.pp{grid-template-columns:1fr;gap:28px}.pp-tabs [role=tab]{--fs:20px;width:auto}}
+/* Rev 12b: fixed sizes — tabs 28.5px (active 29.5px), principle headings 28.5px */
+.pp-tabs [role=tab]{--fs:28.5px}
+.pp-tabs [role=tab][aria-selected=true]{font-size:calc(var(--fs) + 1px)}
+.prin h3{font-size:28.5px}
+@media(max-width:900px){.pp-tabs [role=tab]{--fs:20px}.prin h3{font-size:24px}}
