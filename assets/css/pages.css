@@ -378,3 +378,13 @@
 .pp-tabs [role=tab][aria-selected=true]{font-size:calc(var(--fs) + 1px)}
 .prin h3{font-size:28.5px}
 @media(max-width:900px){.pp-tabs [role=tab]{--fs:20px}.prin h3{font-size:24px}}
+
+/* ——— Rev 13: active principles sit on the light grey panel from the PDF ——— */
+.pp{align-items:stretch}
+.pp-tabs{padding-top:clamp(32px,3vw,53px)}
+.pp-panels{background:#fbfbfb;padding:clamp(32px,3vw,53px) clamp(28px,5vw,95px) clamp(28px,2.6vw,44px)}
+.pp-panels>[role=tabpanel]{min-height:100%}
+@media(max-width:900px){
+  .pp-tabs{padding-top:0}
+  .pp-panels{padding:28px 22px 24px}
+}
