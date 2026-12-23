@@ -360,3 +360,16 @@
 .vcol:hover h4{color:var(--plum)}
 .vcol p{font-size:15px;line-height:1.55;color:var(--ink);margin:0 0 14px;max-width:46ch}
 @media(max-width:860px){.vcols3{grid-template-columns:1fr;gap:28px}.vcol{padding:0;border:0;border-top:1px solid #cfcfcf;padding-top:20px}.vcol:first-child{border-top:0;padding-top:0}.split-v .lede{justify-self:start}}
+
+/* ——— Rev 12: Ten Principles as per 10.45 screenshot ——— */
+.pp{grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr);gap:clamp(40px,8vw,160px);max-width:none}
+.pp-tabs [role=tab]{--fs:clamp(22px,2.2vw,32px);font:300 var(--fs)/1.2 "Manrope",sans-serif;color:var(--ink);max-width:none;width:100%;padding:clamp(14px,1.3vw,22px) 0;border-bottom:1px solid #d6d6d6;padding-right:0}
+.pp-tabs [role=tab][aria-selected=true]{font-size:calc(var(--fs) + 3px);font-weight:500;color:var(--plum);border-bottom:1px solid var(--ink)}
+.pp-tabs [role=tab]:hover{color:var(--plum)}
+.pp-tabs [role=tab]::after,.pp-tabs [role=tab][aria-selected=true]::after{content:none}
+.prin>div,.prin>div:last-child{border:0;padding:0 0 clamp(32px,3.2vw,56px)}
+.prin>div:last-child{padding-bottom:0}
+.prin h3{font:300 clamp(28px,2.6vw,44px)/1.15 "Manrope",sans-serif;color:var(--plum);margin-bottom:clamp(14px,1.3vw,22px)}
+.prin b{font-size:clamp(15px,1.1vw,18px);font-weight:400}
+.prin small{font-size:clamp(13px,.9vw,15px);margin-top:8px}
+@media(max-width:900px){.pp{grid-template-columns:1fr;gap:28px}.pp-tabs [role=tab]{--fs:20px;width:auto}}
