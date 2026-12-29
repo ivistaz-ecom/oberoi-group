@@ -141,7 +141,7 @@
 .details .panel p{font-size:15px;color:var(--ink-2)}
 .quote-band{background:linear-gradient(180deg,#fff,#fdf6e6);text-align:center}
 .quote-band p{font:300 clamp(20px,1.7vw,30px)/1.45 "Manrope",sans-serif;max-width:42ch;margin:0 auto 32px}
-.gens{max-width:1120px;margin:clamp(40px,4vw,72px) auto 0}
+.gens{width:100%;margin:clamp(40px,4vw,72px) 0 0}
 .gens .frame{aspect-ratio:546/663;max-width:440px}
 .gens [role=tabpanel]{opacity:0;transition:opacity .5s var(--ease)}
 .gens [role=tabpanel].in{opacity:1}
@@ -220,7 +220,7 @@
 .tl-nav [role=tab][aria-selected=true]::after,.tl-nav [role=tab].past::after{background:var(--plum)}
 .tl-body .panel p{margin-bottom:1.1em}
 /* Leadership slideshow */
-.slides{display:grid;max-width:1180px;margin:clamp(40px,4vw,72px) auto 0}
+.slides{display:grid;width:100%;margin:clamp(40px,4vw,72px) 0 0}
 .slides>.who{grid-area:1/1;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
 .slides>.who.on{opacity:1;pointer-events:auto}
 .gens .frame{max-width:none}
@@ -231,7 +231,7 @@
 .gens blockquote{max-width:24ch}
 @media(max-width:1000px){.tl-nav [role=tab]{padding-left:28px}.tl-nav [role=tab]::after{left:10px}}
 @media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens h3 br{display:none}}
-.slides{max-width:1040px}
+.slides{width:100%;max-width:none}
 .gens .who{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,6vw,110px)}
 .gens .frame{max-width:440px;aspect-ratio:546/663}
 .gens blockquote{font-size:clamp(18px,1.5vw,26px)}
@@ -293,19 +293,49 @@
 .vlabel{font:400 clamp(16px,1.15vw,20px)/1.4 "Poppins",sans-serif;color:var(--plum);letter-spacing:0;margin:0}
 .vrows .vcols{display:grid}
 /* Leadership: quote-led, portrait on the right */
-.slides{max-width:1320px}
-.gens .who{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,6vw,120px);align-items:center}
-.wtext{text-align:center;max-width:720px;margin-inline:auto}
-.gens blockquote{position:relative;margin:0;padding:0 clamp(44px,5vw,90px);max-width:none;font:italic 300 clamp(24px,2.5vw,46px)/1.3 "Poppins",sans-serif;color:var(--ink)}
+.slides{width:100%;max-width:none}
+#leadership .split,
+#leadership .gens .who{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(40px,5.5vw,96px);width:100%;margin:0}
+#leadership .split .lede,
+#leadership .gens .frame{width:100%;max-width:none;justify-self:stretch}
+.wtext{text-align:center;width:100%;max-width:none;margin-inline:0}
+.gens blockquote{position:relative;margin:0 auto;padding:0 0 .28em;max-width:100%;font:italic 300 clamp(24px,2.5vw,46px)/1.3 "Poppins",sans-serif;color:var(--ink)}
 .gens blockquote::before{content:none}
-.qm{position:absolute;font:700 clamp(64px,6.5vw,120px)/1 Georgia,"Times New Roman",serif;color:#d4b96a;font-style:normal}
-.qo{left:0;top:-.08em}
-.qc{right:0;bottom:-.55em}
+.qm{display:inline-block;font:700 clamp(52px,5.4vw,96px)/.7 Georgia,"Times New Roman",serif;color:#d4b96a;font-style:normal}
+.qo{margin-right:.08em;vertical-align:-.22em}
+.qc{display:inline-block;margin:0 0 0 .04em;position:static;vertical-align:-.55em}
+.qend{white-space:nowrap}
+@media(max-width:420px){.gens blockquote{font-size:22px}.qm{font-size:46px}}
 .wname{margin:clamp(28px,3vw,52px) 0 6px;font:300 clamp(16px,1.15vw,20px)/1.4 "Manrope",sans-serif;color:var(--plum)}
 .gens .role{margin-bottom:22px}
 .gens .bio{max-width:44ch;margin-inline:auto;font-weight:300}
-.gens .frame{max-width:420px;justify-self:end;width:100%}
-@media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens .frame{order:-1;justify-self:center;max-width:320px}.gens blockquote{padding:0 40px}}
+.gens .frame{max-width:420px;justify-self:start;width:100%}
+@media(max-width:860px){#leadership .split,#leadership .gens .who{grid-template-columns:1fr}#leadership .split .lede,#leadership .gens .frame{width:100%;max-width:none;justify-self:stretch}#leadership .gens .frame{order:-1}}
+/* Fit the full leadership block in the viewport under the sticky header */
+@media(min-width:861px){
+  #leadership{
+    --hdr:clamp(64px,5.6vw,104px);
+    --photo-h:min(510px,calc(100svh - var(--hdr) - clamp(248px,34vh,336px)));
+    --photo-w:calc(var(--photo-h) * 546 / 663);
+    min-height:calc(100svh - var(--hdr));
+    scroll-margin-top:calc(var(--hdr) - 96px);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-block:clamp(16px,3.2vh,48px);
+    box-sizing:border-box;
+  }
+  #leadership .eyebrow{margin-bottom:clamp(10px,1.6vh,28px)}
+  #leadership .slides{margin-top:clamp(14px,2.8vh,48px)}
+  #leadership .split,
+  #leadership .gens .who{grid-template-columns:minmax(0,1fr) minmax(0,var(--photo-w))}
+  #leadership .split .lede,
+  #leadership .gens .frame{width:100%;max-width:none}
+  #leadership .gens .frame{height:var(--photo-h);aspect-ratio:546/663}
+  #leadership .gens .frame img{width:100%;height:100%;object-fit:cover}
+  #leadership .wname{margin-top:clamp(14px,2.4vh,36px)}
+  #leadership .gens .role{margin-bottom:clamp(10px,1.5vh,20px)}
+}
 
 /* ——— Rev 9: People Philosophy tabs ——— */
 .pp-progress{display:none!important}
