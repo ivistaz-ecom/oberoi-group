@@ -260,3 +260,50 @@
     mark();
   }
 }
+
+/* Rev 16: chapter player + paged chapter list */
+(function(){
+  document.querySelectorAll('[data-chapters]').forEach(function(sec){
+    var items=[].slice.call(sec.querySelectorAll('.chap-list li')), per=6, page=0, pages=Math.ceil(items.length/per);
+    var player=sec.querySelector('.chap-player'), title=sec.querySelector('.chap-title'), desc=sec.querySelector('.chap-desc'), yt=sec.querySelector('.chap-yt');
+    var up=sec.querySelector('.chap-up'), down=sec.querySelector('.chap-down'), more=sec.querySelector('.chap-more'), range=sec.querySelector('.chap-range');
+    var cur=items[0].querySelector('button');
+    function show(p){
+      page=Math.max(0,Math.min(pages-1,p));
+      items.forEach(function(li,i){li.hidden=Math.floor(i/per)!==page});
+      var a=page*per+1,b=Math.min(items.length,a+per-1);
+      range.textContent='Showing chapters '+a+'–'+b;
+      up.disabled=page===0; down.disabled=page===pages-1;
+      var last=page===pages-1; more.textContent=last?'Earlier chapters':'Later chapters'; more.classList.toggle('up',last);
+    }
+    function poster(b){
+      player.innerHTML='';
+      var btn=document.createElement('button');btn.type='button';btn.className='chap-poster';
+      btn.setAttribute('aria-label','Play Chapter '+b.dataset.n+': '+b.dataset.t);
+      btn.innerHTML='<span class="ytc lg" aria-hidden="true"><b>'+b.dataset.t+'</b><i>'+b.dataset.s+'</i></span><span class="chap-play"><span aria-hidden="true"></span><em>Play Chapter '+b.dataset.n+'</em></span>';
+      btn.addEventListener('click',function(){play(b)});
+      player.appendChild(btn);
+    }
+    function play(b){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.vid+'?autoplay=1&rel=0&modestbranding=1';
+      f.title='Chapter '+b.dataset.n+': '+b.dataset.t;
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+      player.innerHTML='';player.appendChild(f);
+    }
+    function select(b,autoplay){
+      items.forEach(function(li){li.classList.remove('on');li.querySelector('button').removeAttribute('aria-current')});
+      b.parentNode.classList.add('on');b.setAttribute('aria-current','true');cur=b;
+      title.textContent='Chapter '+b.dataset.n+': '+b.dataset.t;
+      desc.textContent=b.dataset.d;
+      yt.href='https://www.youtube.com/watch?v='+b.dataset.vid;
+      if(autoplay)play(b);else poster(b);
+    }
+    items.forEach(function(li){var b=li.querySelector('button');b.addEventListener('click',function(){select(b,true)})});
+    player.querySelector('.chap-poster').addEventListener('click',function(){play(cur)});
+    up.addEventListener('click',function(){show(page-1)});
+    down.addEventListener('click',function(){show(page+1)});
+    more.addEventListener('click',function(){show(page===pages-1?page-1:page+1)});
+    show(0);
+  });
+})();
