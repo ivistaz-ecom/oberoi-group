@@ -141,7 +141,7 @@
 .details .panel p{font-size:15px;color:var(--ink-2)}
 .quote-band{background:linear-gradient(180deg,#fff,#fdf6e6);text-align:center}
 .quote-band p{font:300 clamp(20px,1.7vw,30px)/1.45 "Manrope",sans-serif;max-width:42ch;margin:0 auto 32px}
-.gens{width:100%;margin:clamp(40px,4vw,72px) 0 0}
+.gens{max-width:1120px;margin:clamp(40px,4vw,72px) auto 0}
 .gens .frame{aspect-ratio:546/663;max-width:440px}
 .gens [role=tabpanel]{opacity:0;transition:opacity .5s var(--ease)}
 .gens [role=tabpanel].in{opacity:1}
@@ -220,7 +220,7 @@
 .tl-nav [role=tab][aria-selected=true]::after,.tl-nav [role=tab].past::after{background:var(--plum)}
 .tl-body .panel p{margin-bottom:1.1em}
 /* Leadership slideshow */
-.slides{display:grid;width:100%;margin:clamp(40px,4vw,72px) 0 0}
+.slides{display:grid;max-width:1180px;margin:clamp(40px,4vw,72px) auto 0}
 .slides>.who{grid-area:1/1;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
 .slides>.who.on{opacity:1;pointer-events:auto}
 .gens .frame{max-width:none}
@@ -231,7 +231,7 @@
 .gens blockquote{max-width:24ch}
 @media(max-width:1000px){.tl-nav [role=tab]{padding-left:28px}.tl-nav [role=tab]::after{left:10px}}
 @media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens h3 br{display:none}}
-.slides{width:100%;max-width:none}
+.slides{max-width:1040px}
 .gens .who{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,6vw,110px)}
 .gens .frame{max-width:440px;aspect-ratio:546/663}
 .gens blockquote{font-size:clamp(18px,1.5vw,26px)}
@@ -293,49 +293,19 @@
 .vlabel{font:400 clamp(16px,1.15vw,20px)/1.4 "Poppins",sans-serif;color:var(--plum);letter-spacing:0;margin:0}
 .vrows .vcols{display:grid}
 /* Leadership: quote-led, portrait on the right */
-.slides{width:100%;max-width:none}
-#leadership .split,
-#leadership .gens .who{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(40px,5.5vw,96px);width:100%;margin:0}
-#leadership .split .lede,
-#leadership .gens .frame{width:100%;max-width:none;justify-self:stretch}
-.wtext{text-align:center;width:100%;max-width:none;margin-inline:0}
-.gens blockquote{position:relative;margin:0 auto;padding:0 0 .28em;max-width:100%;font:italic 300 clamp(24px,2.5vw,46px)/1.3 "Poppins",sans-serif;color:var(--ink)}
+.slides{max-width:1320px}
+.gens .who{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:clamp(28px,6vw,120px);align-items:center}
+.wtext{text-align:center;max-width:720px;margin-inline:auto}
+.gens blockquote{position:relative;margin:0;padding:0 clamp(44px,5vw,90px);max-width:none;font:italic 300 clamp(24px,2.5vw,46px)/1.3 "Poppins",sans-serif;color:var(--ink)}
 .gens blockquote::before{content:none}
-.qm{display:inline-block;font:700 clamp(52px,5.4vw,96px)/.7 Georgia,"Times New Roman",serif;color:#d4b96a;font-style:normal}
-.qo{margin-right:.08em;vertical-align:-.22em}
-.qc{display:inline-block;margin:0 0 0 .04em;position:static;vertical-align:-.55em}
-.qend{white-space:nowrap}
-@media(max-width:420px){.gens blockquote{font-size:22px}.qm{font-size:46px}}
+.qm{position:absolute;font:700 clamp(64px,6.5vw,120px)/1 Georgia,"Times New Roman",serif;color:#d4b96a;font-style:normal}
+.qo{left:0;top:-.08em}
+.qc{right:0;bottom:-.55em}
 .wname{margin:clamp(28px,3vw,52px) 0 6px;font:300 clamp(16px,1.15vw,20px)/1.4 "Manrope",sans-serif;color:var(--plum)}
 .gens .role{margin-bottom:22px}
 .gens .bio{max-width:44ch;margin-inline:auto;font-weight:300}
-.gens .frame{max-width:420px;justify-self:start;width:100%}
-@media(max-width:860px){#leadership .split,#leadership .gens .who{grid-template-columns:1fr}#leadership .split .lede,#leadership .gens .frame{width:100%;max-width:none;justify-self:stretch}#leadership .gens .frame{order:-1}}
-/* Fit the full leadership block in the viewport under the sticky header */
-@media(min-width:861px){
-  #leadership{
-    --hdr:clamp(64px,5.6vw,104px);
-    --photo-h:min(510px,calc(100svh - var(--hdr) - clamp(248px,34vh,336px)));
-    --photo-w:calc(var(--photo-h) * 546 / 663);
-    min-height:calc(100svh - var(--hdr));
-    scroll-margin-top:calc(var(--hdr) - 96px);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    padding-block:clamp(16px,3.2vh,48px);
-    box-sizing:border-box;
-  }
-  #leadership .eyebrow{margin-bottom:clamp(10px,1.6vh,28px)}
-  #leadership .slides{margin-top:clamp(14px,2.8vh,48px)}
-  #leadership .split,
-  #leadership .gens .who{grid-template-columns:minmax(0,1fr) minmax(0,var(--photo-w))}
-  #leadership .split .lede,
-  #leadership .gens .frame{width:100%;max-width:none}
-  #leadership .gens .frame{height:var(--photo-h);aspect-ratio:546/663}
-  #leadership .gens .frame img{width:100%;height:100%;object-fit:cover}
-  #leadership .wname{margin-top:clamp(14px,2.4vh,36px)}
-  #leadership .gens .role{margin-bottom:clamp(10px,1.5vh,20px)}
-}
+.gens .frame{max-width:420px;justify-self:end;width:100%}
+@media(max-width:760px){.gens .who{grid-template-columns:1fr}.gens .frame{order:-1;justify-self:center;max-width:320px}.gens blockquote{padding:0 40px}}
 
 /* ——— Rev 9: People Philosophy tabs ——— */
 .pp-progress{display:none!important}
@@ -418,3 +388,61 @@
   .pp-tabs{padding-top:0}
   .pp-panels{padding:28px 22px 24px}
 }
+
+/* ——— Rev 14: Vision — full-width photo + sliding statements; Dharma — photo column ——— */
+#vision{padding-bottom:60px}
+.vwide-full{margin-top:clamp(28px,3vw,52px)}
+.vwide-full img{display:block;width:100%;height:clamp(240px,25vw,480px);object-fit:cover}
+.vcar{--bleed:calc((100vw - 100%) / 2);--gap:28px;--cw:calc((min(100vw - 2 * var(--gut), var(--max)) - 2 * var(--gap)) / 3);padding-top:clamp(48px,5vw,80px)}
+.vtrack{list-style:none;margin:0 calc(-1 * var(--bleed));padding:0 var(--bleed);display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--bleed);scrollbar-width:none}
+.vtrack::-webkit-scrollbar{display:none}
+.vs{flex:0 0 var(--cw);scroll-snap-align:start;transition:filter .6s var(--ease),opacity .6s var(--ease)}
+.vs i{display:flex;align-items:center;height:14px;margin-bottom:clamp(26px,2.6vw,44px)}
+.vs i::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--plum)}
+.vs i::after{content:"";flex:1;height:2px;margin-left:10px;background:#d9d6d0}
+.vs p{font:400 clamp(16px,1.1vw,19.5px)/1.55 "Poppins",sans-serif;color:var(--ink);margin:0}
+.vs.partial{filter:blur(3px);opacity:.45}
+.vnav{display:flex;justify-content:flex-end;gap:10px;margin-top:28px}
+.vnav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);color:var(--plum);font-size:18px;display:grid;place-items:center;transition:background .25s,opacity .25s}
+.vnav button:hover{background:#e4d6f3}
+.vnav button:disabled{opacity:.3;cursor:default;background:none}
+@media(max-width:800px){.vcar{--cw:78vw}}
+@media (prefers-reduced-motion:reduce){.vs.partial{filter:none}}
+
+.dh2{padding-block:clamp(60px,6vw,100px)}
+.dh2-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.4fr);gap:clamp(28px,3.4vw,60px);align-items:start;max-width:1440px}
+.dh2-img img{width:100%;aspect-ratio:440/1092;object-fit:cover;display:block}
+.dh2 .bigword{margin:0 0 clamp(26px,3vw,56px)}
+.dh2 h2{font-size:clamp(34px,3.2vw,60px);margin-bottom:clamp(26px,2.4vw,40px)}
+.dh2-intro p{font:400 clamp(14px,.95vw,16px)/1.5 "Manrope",sans-serif;color:var(--ink);max-width:82ch;margin:0 0 14px}
+.dh2-intro{padding-bottom:clamp(20px,2vw,30px);border-bottom:2px solid #cfcfcf;margin-bottom:clamp(36px,3.6vw,60px)}
+.dh2-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,2.6vw,44px) clamp(24px,2.4vw,40px)}
+.dh2-list p{font:400 clamp(14px,.95vw,16px)/1.5 "Manrope",sans-serif;color:var(--ink);margin:0;padding-left:10px;border-left:1px solid #9a9a9a}
+@media(max-width:900px){.dh2-grid{grid-template-columns:1fr}.dh2-img img{aspect-ratio:4/3}.dh2-list{grid-template-columns:1fr}}
+.vtrack{scroll-snap-type:none}
+@media(max-width:800px){.vtrack{scroll-snap-type:x mandatory}}
+
+/* ——— Rev 15: Dharma — word above the photo, content starts level with the photo, 9:16 portrait ——— */
+.dh2 .bigword{margin:0 0 clamp(28px,3vw,52px)}
+.dh2-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.4fr);gap:clamp(32px,4vw,72px)}
+.dh2-img img{aspect-ratio:9/16}
+.dh2-body h2{margin-top:-.12em}
+@media(max-width:900px){.dh2-img img{aspect-ratio:9/16;max-width:420px}}
+/* Rev 15b: numbered statements, tighter rhythm so the text column matches the photo height */
+.dh2-intro{margin-bottom:clamp(24px,2.2vw,36px);padding-bottom:clamp(16px,1.6vw,24px)}
+.dh2-intro p{margin-bottom:10px}
+.dh2 h2{margin-bottom:clamp(18px,1.8vw,30px)}
+.dh2-list{gap:clamp(18px,1.7vw,28px) clamp(24px,2.4vw,40px)}
+.dh2-list .dv{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:baseline}
+.dh2-list .dv span{font:300 clamp(18px,1.3vw,22px)/1 "Manrope",sans-serif;color:var(--plum)}
+.dh2-list .dv p{padding-left:0;border-left:0}
+/* Rev 15c: text column stretches to the photo; statements spread to meet its bottom edge */
+@media(min-width:901px){
+  .dh2-grid{align-items:stretch}
+  .dh2-img{align-self:start}
+  .dh2-body{display:flex;flex-direction:column}
+  .dh2-list{flex:1;align-content:space-between}
+}
+@media(min-width:901px) and (max-width:1400px){.dh2-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.4fr)}}
+@media(min-width:901px) and (max-width:1320px){.dh2-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+@media(min-width:1180px) and (max-width:1300px){.dh2-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr)}}

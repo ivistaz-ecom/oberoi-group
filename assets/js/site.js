@@ -219,3 +219,44 @@
     onScroll();
   }
 }
+
+/* Rev 14: Vision statements — move one every 5 s until the last; edges blur */
+{
+  const car = document.querySelector('[data-vcar]');
+  if (car) {
+    const track = car.querySelector('.vtrack'), items = [...track.children];
+    const prev = car.querySelector('[data-dir="-1"]'), next = car.querySelector('[data-dir="1"]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;
+    const max = () => track.scrollWidth - track.clientWidth;
+    const maxK = () => Math.ceil(max() / step() - 0.01);
+    const k = () => track.scrollLeft >= max() - 4 ? maxK() : Math.round(track.scrollLeft / step());
+    const mark = () => {
+      const w = car.getBoundingClientRect(); const L = w.left, R = w.right;
+      items.forEach(it => { const r = it.getBoundingClientRect(); it.classList.toggle('partial', r.left < L - 2 || r.right > R + 2); });
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+    };
+    /* Measure the page margin and card width in px: % inside a scroller resolves against the scroller itself */
+    const size = () => {
+      const r = car.getBoundingClientRect(), gap = 28, w = car.clientWidth;
+      const bleed = Math.max(0, r.left), cw = innerWidth <= 800 ? innerWidth * 0.78 : (w - 3 * gap) / 3.45;
+      car.style.setProperty('--bleed', bleed + 'px'); car.style.setProperty('--cw', cw + 'px');
+    };
+    size();
+    const go = i => track.scrollTo({ left: Math.min(max(), Math.max(0, i) * step()), behavior: still ? 'auto' : 'smooth' });
+    let timer = null, seen = false;
+    const tick = () => { if (k() >= maxK()) { clearInterval(timer); timer = null; return; } go(k() + 1); };
+    const play = () => { if (!still && !timer && k() < maxK()) timer = setInterval(tick, 5000); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    prev.addEventListener('click', () => { stop(); go(k() - 1); });
+    next.addEventListener('click', () => { stop(); go(k() + 1); });
+    car.addEventListener('mouseenter', stop); car.addEventListener('mouseleave', () => { if (seen) play(); });
+    track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    addEventListener('resize', () => { const i = k(); size(); track.scrollLeft = i * step(); mark(); });
+    track.scrollLeft = 0;
+    /* Start the 5 s rhythm once the statements come into view */
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; play(); } }, { threshold: .35 }).observe(car);
+    mark();
+  }
+}
