@@ -171,3 +171,10 @@ section{padding-block:60px}
 .eyebrow::before{content:none}
 /* Rev 10: section taglines 3px larger */
 .eyebrow{font-size:15px}
+/* Rev 17c: footer links on one line at 90%, 100% and 125% zoom */
+.ftr .top{grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,5vw,96px)}
+.ftr .cols{display:flex;justify-content:space-between;gap:clamp(20px,2.4vw,44px)}
+.ftr .cols>div{flex:0 1 auto;min-width:0}
+.ftr h4,.ftr .cols a{white-space:nowrap}
+@media(max-width:1340px){.ftr .top{grid-template-columns:1fr;gap:40px}.ftr .brand p br{display:none}.ftr .brand p{max-width:none}}
+@media(max-width:900px){.ftr .cols{flex-wrap:wrap;justify-content:flex-start;gap:32px 48px}}
